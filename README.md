@@ -44,8 +44,19 @@ API для социальной сети Yatube. Позволяет публик
 
 ## Документация API
 
-После запуска сервера документация доступна по адресу:
-http://127.0.0.1:8000/redoc/
+Для просмотра документации API необходимо:
+
+1. Развернуть проект, следуя инструкциям из раздела **Установка**
+2. Запустить сервер:
+
+    python manage.py runserver
+
+3. Открыть в браузере:
+
+    http://127.0.0.1:8000/redoc/
+
+Документация в формате ReDoc содержит описание всех эндпоинтов,
+параметров запросов, форматов ответов и возможных ошибок.
 
 ## Примеры запросов
 
@@ -62,8 +73,8 @@ http://127.0.0.1:8000/redoc/
 Ответ:
 
     {
-        "refresh": "string",
-        "access": "string"
+        "refresh": "eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9...",
+        "access": "eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9..."
     }
 
 ### Создание поста
@@ -77,6 +88,34 @@ http://127.0.0.1:8000/redoc/
         "group": 1
     }
 
+Ответ:
+
+    {
+        "id": 1,
+        "author": "regular_user",
+        "text": "Текст поста",
+        "pub_date": "2024-01-01T12:00:00Z",
+        "image": null,
+        "group": 1
+    }
+
+### Получение списка постов
+
+    GET /api/v1/posts/
+
+Ответ:
+
+    [
+        {
+            "id": 1,
+            "author": "regular_user",
+            "text": "Текст поста",
+            "pub_date": "2024-01-01T12:00:00Z",
+            "image": null,
+            "group": 1
+        }
+    ]
+
 ### Подписка на автора
 
     POST /api/v1/follow/
@@ -84,5 +123,36 @@ http://127.0.0.1:8000/redoc/
     Content-Type: application/json
 
     {
-        "following": "username"
+        "following": "root"
     }
+
+Ответ:
+
+    {
+        "user": "regular_user",
+        "following": "root"
+    }
+
+### Создание комментария
+
+    POST /api/v1/posts/1/comments/
+    Authorization: Bearer <access_token>
+    Content-Type: application/json
+
+    {
+        "text": "Отличный пост!"
+    }
+
+Ответ:
+
+    {
+        "id": 1,
+        "author": "regular_user",
+        "post": 1,
+        "text": "Отличный пост!",
+        "created": "2024-01-01T12:30:00Z"
+    }
+
+# Автор
+
+Ivan Zhilyaev (zhilyaeff.ivan@gmail.com)

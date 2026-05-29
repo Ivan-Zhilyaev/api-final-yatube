@@ -55,6 +55,7 @@ class Post(models.Model):
         verbose_name = 'Пост'
         verbose_name_plural = 'Посты'
         default_related_name = 'posts'
+        ordering = ('-pub_date',)
 
     def __str__(self):
         """Текстовое представление поста."""

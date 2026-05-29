@@ -59,17 +59,15 @@ class FollowSerializer(serializers.ModelSerializer):
         model = Follow
         fields = ('user', 'following')
 
-    def validate(self, data):
-        """Проверяет валидность подписки."""
+    def validate_following(self, value):
+        """Проверяет, что подписка корректна."""
         user = self.context['request'].user
-        following = data['following']
-
-        if user == following:
+        if user == value:
             raise serializers.ValidationError(
-                {'following': 'Нельзя подписаться на самого себя!'}
+                'Нельзя подписаться на самого себя!'
             )
-        if Follow.objects.filter(user=user, following=following).exists():
+        if Follow.objects.filter(user=user, following=value).exists():
             raise serializers.ValidationError(
-                {'following': 'Вы уже подписаны на этого автора!'}
+                'Вы уже подписаны на этого автора!'
             )
-        return data
+        return value

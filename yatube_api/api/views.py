@@ -72,9 +72,9 @@ class CommentViewSet(viewsets.ModelViewSet):
 
 
 class FollowViewSet(
-    viewsets.GenericViewSet,
     viewsets.mixins.CreateModelMixin,
     viewsets.mixins.ListModelMixin,
+    viewsets.GenericViewSet,
 ):
     """ViewSet для работы с подписками.
 
@@ -88,7 +88,7 @@ class FollowViewSet(
 
     def get_queryset(self):
         """Возвращает подписки текущего пользователя."""
-        return Follow.objects.filter(user=self.request.user)
+        return self.request.user.follower.all()
 
     def perform_create(self, serializer):
         """Создаёт подписку от имени текущего пользователя."""
